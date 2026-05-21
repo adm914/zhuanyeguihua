@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>指南针 · 高中生专业规划助手 | 选科·专业·考研考公</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航栏 - 居中大字号 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+        }
+
+        .logo-area {
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec489a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #64748b;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        /* 三大模块导航 - 正中间，大字号 */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 0.5rem;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .nav-btn.active {
+            color: white;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 模块切换 */
+        .module {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== 专业百科模块 ========== */
+        .major-layout {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* 左侧边栏 - 大类带logo */
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .category-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #334155;
+        }
+
+        .category-btn:hover {
+            background: #f1f5f9;
+            transform: translateX(4px);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        .category-emoji {
+            font-size: 1.2rem;
+            width: 28px;
+        }
+
+        .right-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* 专业卡片网格 */
+        .major-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .major-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .major-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .major-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .major-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.15);
+        }
+
+        .major-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+
+        /* 详情卡片 */
+        .detail-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .detail-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 0.75rem;
+        }
+
+        .detail-section h4 {
+            color: #3b82f6;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-section p {
+            color: #475569;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* ========== 考研vs考公表格 ========== */
+        .compare-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .compare-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .compare-table {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .compare-row {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+
+        .compare-row:hover {
+            background: #f8fafc;
+        }
+
+        .compare-major {
+            width: 200px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .compare-advice {
+            flex: 1;
+            color: #475569;
+        }
+
+        .compare-tag {
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-ky { color: #1e40af; }
+        .tag-gw { color: #166534; background: #dcfce7; }
+        .tag-jk { color: #b45309; background: #fef3c7; }
+
+        /* ========== 工具台 ========== */
+        .tools-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tools-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+            border-color: #3b82f6;
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .tool-card p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* AI按钮 */
+        .ai-consult-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            
+border-radius: 3rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px -5px rgba(59, 130, 246, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-consult-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-btn {
+                font-size: 1rem;
+                padding: 0.3rem 1rem;
+            }
+            .major-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .category-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .category-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .compare-row {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            .ai-consult-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area">
+        <div class="logo">🧭 指南针 · 专业规划助手 <span>选科·专业·考研考公</span></div>
+    </div>
+    <div class="nav-links">
+        <button class="nav-btn active" data-module="major">📚 专业百科</button>
+        <button class="nav-btn" data-module="compare">⚖️ 考研 vs 考公</button>
+        <button class="nav-btn" data-module="tools">🛠️ 工具台</button>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- 专业百科模块 -->
+    <div id="majorModule" class="module active">
+        <div class="major-layout">
+            <div class="sidebar">
+                <h3>📚 学科门类</h3>
+                <div class="category-list" id="categoryList"></div>
+            </div>
+            <div class="right-content">
+                <div class="major-grid" id="majorGrid"></div>
+                <div class="detail-card" id="detailCard" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 考研vs考公模块 -->
+    <div id="compareModule" class="module">
+        <div class="compare-header">
+            <h2>⚖️ 考研 vs 考公 速查表</h2>
+            <p style="color: #64748b;">一键了解热门专业的考研与考公建议</p >
+        </div>
+        <div class="compare-table" id="compareTable"></div>
+    </div>
+
+    <!-- 工具台模块 -->
+    <div id="toolsModule" class="module">
+        <div class="tools-header">
+            <h2>🛠️ 规划工具台</h2>
+            <p style="color: #64748b;">科学选科、精准定位，助你做出最佳选择</p >
+        </div>
+        <div class="tools-grid" id="toolsGrid"></div>
+    </div>
+</div>
+
+<a href="https://www.coze.cn/s/E4uG-ExH7l8/" target="_blank" class="ai-consult-btn" style="text-decoration: none;">
+    💬 咨询规划师
+</a>
+
+<footer>
+    <p>© 2025 指南针 · 高中生专业规划助手 | 数据基于教育部门公开信息与 AI 智能整理 | 比赛展示版</p >
+</footer>
+
+<script>
+    // ==================== 专业数据 ====================
+    // 学科门类及其logo
+    const categories = [
+        { name: "哲学", emoji: "🏛️" },
+        { name: "经济学", emoji: "📈" },
+        { name: "法学", emoji: "⚖️" },
+        { name: "教育学", emoji: "📖" },
+        { name: "文学", emoji: "✍️" },
+        { name: "历史学", emoji: "🏺" },
+        { name: "理学", emoji: "🔬" },
+        { name: "工学", emoji: "⚙️" },
+        { name: "农学", emoji: "🌾" },
+        { name: "医学", emoji: "💊" },
+        { name: "管理学", emoji: "📊" },
+        { name: "艺术学", emoji: "🎨" },
+        { name: "交叉学科", emoji: "🔗" }
+    ];
+
+    // 各门类下的专业
+    const majorsByCategory = {
+        "哲学": ["哲学", "逻辑学", "伦理学", "宗教学"],
+        "经济学": ["经济学", "金融学", "国际经济与贸易", "财政学", "税收学"],
+        "法学": ["法学", "政治学与行政学", "社会学", "思想政治教育", "知识产权"],
+        "教育学": ["教育学", "学前教育", "小学教育", "体育教育"],
+        "文学": ["汉语言文学", "英语", "新闻学", "广告学", "网络与新媒体"],
+        "历史学": ["历史学", "考古学", "世界史", "文物与博物馆学"],
+        "理学": ["数学与应用数学", "物理学", "化学", "生物科学", "心理学", "统计学"],
+        "工学": ["计算机科学与技术", "软件工程", "人工智能", "电子信息工程", "通信工程", "数据科学与大数据技术", "电气工程及其自动化", "自动化", "机械设计制造及其自动化", "土木工程", "建筑学"],
+        "农学": ["农学", "园艺", "植物保护", "动物科学", "林学"],
+        "医学": ["临床医学", "护理学", "药学", "口腔医学", "预防医学"],
+        "管理学": ["工商管理", "会计学", "财务管理", "人力资源管理", "行政管理"],
+        "艺术学": ["视觉传达设计", "环境设计", "数字媒体艺术", "音乐学", "美术学"],
+        "交叉学科": ["人工智能(交叉)", "数据科学", "金融科技", "智能制造工程"]
+    };
+
+    // 专业详情数据
+    const majorsDetailData = {
+        "计算机科学与技术": {
+            target: "培养具有扎实计算机基础理论、软硬件设计和开发能力的高级工程技术人才。",
+            courses: "数据结构、操作系统、计算机组成原理、计算机网络、数据库原理",
+            jobs: "软件开发工程师、算法工程师、系统架构师、技术经理",
+            postgraduate: "计算机科学与技术、软件工程、人工智能。考研科目：政治、英语一、数学一、408计算机统考",
+            civil: "大数据局、网信办、公安网安、税务系统"
+        },
+        "软件工程": {
+            target: "培养掌握软件工程方法、技术和工具，能从事软件开发、测试与项目管理的人才。",
+            courses: "软件工程、软件测试、项目管理、Web开发、设计模式",
+            jobs: "后端开发、前端开发、移动开发、测试工程师",
+            postgraduate: "软件工程、计算机技术、电子信息",
+            civil: "信息中心、大数据局"
+        },
+        "人工智能": {
+            target: "培养掌握机器学习、深度学习等AI核心技术，能从事AI算法研发与应用的人才。",
+            courses: "机器学习、深度学习、自然语言处理、计算机视觉、数据结构",
+            jobs: "算法工程师、AI产品经理、数据科学家",
+            postgraduate: "人工智能、模式识别、计算机视觉",
+            civil: "大数据局、科技局、工信局"
+        },
+        "临床医学": {
+            target: "培养具备基础医学、临床医学基本理论和技能，能从事临床诊疗工作的医学人才。",
+            courses: "人体解剖学、生理学、病理学、内科学、外科学",
+            jobs: "三甲医院医生、社区医生、医学研究员",
+            postgraduate: "内科学、外科学、妇产科学、儿科学",
+            civil: "监狱医务室、校医、海关卫生检疫"
+        },
+        "法学": {
+            target: "培养系统掌握法学知识，能在国家机关、企事业单位从事法律工作的专门人才。",
+            courses: "法理学、宪法学、刑法学、民法学、诉讼法",
+            jobs: "律师、企业法务、法官助理、检察官助理",
+            postgraduate: "民商法、刑法、经济法、法律硕士",
+            civil: "法院、检察院、司法局、纪委监委"
+        },
+        "汉语言文学": {
+            target: "培养具有扎实语言文学功底，能从事教学、编辑、文案等工作的人才。",
+            courses: "古代汉语、现代汉语、古代文学、现当代文学、文学理论",
+            jobs: "教师、编辑、文案策划、公务员",
+            postgraduate: "古代文学、现当代文学、语言学",
+            civil: "宣传部、政府办、组织部、文旅局"
+        },
+        "会计学": {
+            target: "培养具备管理、经济、法律和会计学知识，能从事财务审计工作的高级人才。",
+            courses: "基础会计、中级财务会计、财务管理、审计学、税法",
+            jobs: "会计师、审计师、财务分析师、税务顾问",
+            postgraduate: "会计学、财务管理、审计学、会计硕士MPAcc",
+            civil: "财政局、审计局、税务局、国资委"
+        },
+        "电子信息工程": {
+            target: "培养具备电子技术和信息系统基础理论，能从事各类电子设备和信息系统的研究、设计、制造、应用开发的高级工程技术人才。",
+            courses: "电路分析、模拟电子技术、数字电子技术、信号与系统、通信原理、数字信号处理、嵌入式系统",
+            jobs: "硬件工程师、通信工程师、嵌入式开发工程师、IC设计工程师、射频工程师",
+            postgraduate: "信息与通信工程、电子科学与技术、集成电路工程。考研科目：政治、英语一、数学一、信号与系统",
+            civil: "工信局、无线电管理局、公安技侦、大数据局、通信管理局"
+        },
+        "通信工程": {
+            target: "培养掌握通信技术、通信系统和通信网等方面的知识，能在通信领域从事研究、设计、制造、运营的高级工程技术人才。",
+            courses: "信号与系统、通信原理、数字通信、移动通信、光纤通信、通信网络基础",
+            jobs: "通信工程师、网络优化工程师、通信研发工程师、技术支持工程师",
+            postgraduate: "信息与通信工程、通信与信息系统、信号与信息处理",
+            civil: "工信局、通信管理局、无线电监测站、公安技侦"
+        },
+       "数据科学与大数据技术": {
+            target: "培养掌握数据科学基础知识、大数据分析技术和数据挖掘方法，能从事大数据处理、分析和应用开发的高级专门人才。",
+            courses: "Python编程、数据结构、数据库原理、数据挖掘、机器学习、大数据技术、数据可视化",
+            jobs: "数据分析师、数据科学家、大数据开发工程师、数据仓库工程师",
+            postgraduate: "数据科学、计算机科学与技术、统计学、人工智能",
+            civil: "大数据局、统计局、网信办、各级信息中心"
+        },
+        "电气工程及其自动化": {
+            target: "培养掌握电气工程领域基础理论和专业知识，能从事电力系统运行、电气设备设计与制造、自动化控制等方面工作的高级工程技术人才。",
+            courses: "电路原理、电磁场、电机学、电力系统分析、继电保护、高电压技术、自动控制原理",
+            jobs: "国家电网、南方电网、发电厂、电气设备制造企业、新能源公司",
+            postgraduate: "电力系统及其自动化、高电压与绝缘技术、电力电子与电力传动。考研科目：政治、英语一、数学一、电路或电力系统分析",
+            civil: "能源局、工信局、市场监管局、发改委"
+        },
+         "自动化": {
+            target: "培养掌握自动控制理论、自动化技术和计算机应用知识，能从事自动控制系统设计、开发、运行维护的高级工程技术人才。",
+            courses: "自动控制原理、现代控制理论、传感器与检测技术、PLC编程、过程控制、运动控制",
+            jobs: "自动化工程师、控制系统工程师、PLC工程师、智能制造工程师",
+            postgraduate: "控制科学与工程、控制工程、检测技术与自动化装置",
+            civil: "工信局、市场监管局、自动化设备检测中心"
+        },
+        "机械设计制造及其自动化": {
+            target: "培养掌握机械设计、制造及自动化基础知识与应用能力，能在机械工程领域从事设计、制造、技术开发的高级工程技术人才。",
+            courses: "工程图学、理论力学、材料力学、机械原理、机械设计、制造技术基础、数控技术",
+            jobs: "机械设计工程师、工艺工程师、设备管理工程师、自动化工程师",
+            postgraduate: "机械工程、机械电子工程、车辆工程。考研科目：政治、英语一、数学一、机械设计基础",
+            civil: "工信局、市场监管局、特种设备检测院、知识产权局"
+        },
+        "土木工程": {
+            target: "培养掌握土木工程学科基本理论和专业知识，能从事房屋建筑、道路桥梁等工程的设计、施工、管理工作的高级专门人才。",
+            courses: "理论力学、材料力学、结构力学、土力学与地基基础、混凝土结构设计、钢结构设计、施工组织与管理",
+            jobs: "结构设计师、施工管理工程师、造价工程师、甲方工程师",
+            postgraduate: "结构工程、岩土工程、桥梁与隧道工程。考研科目：政治、英语一、数学一、结构力学",
+            civil: "住建局、交通局、自然资源局、水利局"
+        },
+        "建筑学": {
+            target: "培养具备建筑设计、城市设计、室内设计等方面知识，能从事建筑设计、规划与管理工作的高级专门人才。",
+            courses: "建筑设计基础、建筑制图、建筑构造、建筑物理、中外建筑史、建筑力学、建筑设备",
+            jobs: "建筑师、城市规划师、景观设计师、室内设计师、BIM工程师",
+            postgraduate: "建筑学、城乡规划、风景园林。考研科目：政治、英语一、建筑学基础、建筑设计快题",
+            civil: "自然资源局、住建局、规划局、文旅局"
+        },
+        "经济学": {
+            target: "培养具备扎实的经济学理论基础，熟悉现代经济学分析方法，能在政府、企业、金融机构从事经济分析和管理的高级专门人才。",
+            courses: "宏观经济学、微观经济学、政治经济学、计量经济学、国际经济学、发展经济学",
+            jobs: "经济分析师、政策研究员、银行从业者、投资顾问、经济类公务员",
+            postgraduate: "经济学、金融学、产业经济学、国际贸易学",
+            civil: "发改委、财政局、统计局、税务局、商务局"
+        },
+        "金融学": {
+            target: "培养具备金融理论知识和业务技能，能在银行、证券、保险等领域从事金融业务和管理工作的高级专门人才。",
+            courses: "货币银行学、国际金融、证券投资学、公司金融、金融工程、商业银行管理",
+            jobs: "银行、证券、基金、保险、投行、信托等金融机构",
+            postgraduate: "金融学、金融工程、金融硕士(MF)。考研科目：政治、英语二、数学三或396、金融学综合",
+            civil: "人民银行、金融监管局、证监会、财政局、税务局"
+        },
+        "工商管理": {
+            target: "培养掌握工商管理基本理论和专业知识，能从事企业管理、市场营销、人力资源管理等工作的高级专门人才。",
+            courses: "管理学原理、市场营销、人力资源管理、财务管理、战略管理、运营管理、组织行为学",
+            jobs: "企业管理人员、市场营销专员、人力资源专员、行政主管、咨询顾问",
+            postgraduate: "企业管理、工商管理硕士(MBA)、技术经济及管理",
+            civil: "市场监管局、商务局、发改委、人社局"
+        },
+        "财务管理": {
+            target: "培养具备财务管理、会计、金融等方面知识，能在企事业单位从事财务管理和资本运作的高级专门人才。",
+            courses: "财务管理基础、中级财务管理、财务分析、公司理财、投资学、财务报表分析",
+            jobs: "财务分析师、财务经理、投资顾问、资金管理专员",
+            postgraduate: "财务管理、会计学、金融学",
+            civil: "财政局、审计局、税务局、国资委"
+        },
+        "人力资源管理": {
+            target: "培养掌握人力资源管理基本理论和专业知识，能从事招聘、培训、绩效、薪酬等人力资源管理工作的高级专门人才。",
+            courses: "人力资源管理概论、组织行为学、招聘与选拔、培训与开发、绩效管理、薪酬管理、劳动法",
+            jobs: "HR专员、招聘专员、培训专员、绩效专员、HRBP",
+            postgraduate: "人力资源管理、企业管理、劳动经济学",
+            civil: "人社局、组织部、公务员局"
+        },
+        "行政管理": {
+            target: "培养掌握行政管理基本理论和专业知识，能从事政府机关、企事业单位行政管理工作的高级专门人才。",
+            courses: "行政管理学、公共政策分析、公共经济学、行政法学、组织行为学、公文写作",
+            jobs: "行政专员、办公室主任、政府文员、政策研究员",
+            postgraduate: "行政管理、公共管理硕士(MPA)",
+            civil: "各级政府机关、事业单位行政岗"
+        },
+      "数学与应用数学": {
+            target: "培养具有数学理论基础，能从事数据分析、教育或科研工作的人才。",
+            courses: "数学分析、高等代数、概率论、数理统计、常微分方程、运筹学",
+            jobs: "数据分析师、精算师、教师、算法工程师",
+            postgraduate: "数学、统计学、数据科学、金融数学",
+            civil: "统计局、税务局数据分析、调查队"
+        } ,
+      "物理学": {
+            target: "培养掌握物理学基本理论和实验技能，能从事物理学研究、教学或相关技术领域工作的人才。",
+            courses: "力学、热学、电磁学、光学、原子物理学、量子力学、电动力学、热力学与统计物理",
+            jobs: "物理教师、科研助理、半导体工程师、光学工程师",
+            postgraduate: "物理学、凝聚态物理、光学、材料物理",
+            civil: "科技局、计量院、质检部门"
+        },
+      "化学": {
+            target: "培养掌握化学基本理论和实验技能，能从事化学研究、教学或化工、材料等领域工作的人才。",
+            courses: "无机化学、有机化学、分析化学、物理化学、结构化学、仪器分析",
+            jobs: "化学教师、质检员、化工工程师、材料研发",
+            postgraduate: "化学、应用化学、有机化学、分析化学",
+            civil: "环保局、药监局、质检局、海关"
+        },
+      "生物科学": {
+            target: "培养掌握生物科学基本理论和实验技能，能从事生物学研究、教学或生物技术领域工作的人才。",
+            courses: "植物学、动物学、微生物学、生物化学、分子生物学、细胞生物学、遗传学",
+            jobs: "生物教师、科研助理、生物技术员、检验员",
+            postgraduate: "生物学、生物化学与分子生物学、生物技术",
+            civil: "环保局、农业局、检验检疫局"
+        },
+      "心理学": {
+            target: "培养掌握心理学基本理论和研究方法，能从事心理咨询、心理健康教育或人力资源管理等工作的人才。",
+            courses: "普通心理学、发展心理学、社会心理学、教育心理学、心理统计、心理咨询与治疗",
+            jobs: "心理咨询师、学校心理老师、HR测评专员、用户研究员",
+            postgraduate: "心理学、应用心理学、发展与教育心理学",
+            civil: "教育局、卫健委、监狱系统"
+        },
+      "统计学": {
+            target: "培养掌握统计学基本理论和方法，能从事数据收集、分析、推断和预测的应用型人才。",
+            courses: "概率论、数理统计、统计软件、回归分析、多元统计分析、时间序列分析",
+            jobs: "统计分析师、数据分析师、市场研究员、精算师助理",
+            postgraduate: "统计学、应用统计、经济统计",
+            civil: "统计局、税务局、调查队"
+        },
+      "哲学": {
+            target: "培养具有哲学理论素养和思维能力，能从事文化、教育、宣传、管理等方面工作的人才。",
+            courses: "马克思主义哲学、中国哲学史、西方哲学史、伦理学、逻辑学、美学、宗教学",
+            jobs: "教师、编辑、文案、公务员、文化宣传",
+            postgraduate: "哲学、马克思主义哲学、中国哲学",
+            civil: "宣传部、党校、文化局、教育局"
+        },
+      "逻辑学": {
+            target: "培养具有逻辑学理论基础和分析能力，能从事逻辑学教学、研究或法律、计算机等领域工作的人才。",
+            courses: "逻辑学导论、数理逻辑、哲学逻辑、逻辑史、批判性思维、论证理论",
+            jobs: "教师、法律工作者、AI逻辑工程师、公务员",
+            postgraduate: "逻辑学、哲学、法学理论",
+            civil: "司法系统、法律部门"
+        },
+      "历史学": {
+            target: "培养具有历史学基本理论和研究能力，能从事历史教学、研究、文物考古或文化管理等工作的人才。",
+            courses: "中国通史、世界通史、史学概论、历史文献学、考古学概论、博物馆学",
+            jobs: "历史教师、博物馆馆员、档案馆员、文物研究员",
+            postgraduate: "历史学、中国史、世界史、考古学",
+            civil: "文化局、文物局、档案馆"
+        },
+      "考古学": {
+            target: "培养具有考古学基本理论和田野考古能力，能从事考古发掘、文物保护和文化遗产管理等工作的人才。",
+            courses: "考古学导论、田野考古、史前考古、夏商周考古、秦汉考古、文物保护技术",
+            jobs: "考古研究员、文物修复师、博物馆馆员",
+            postgraduate: "考古学、文物与博物馆学",
+            civil: "文物局、博物馆、文化遗产管理部门"
+        },
+      "农学": {
+            target: "培养掌握农业科学基本理论和技能，能从事作物生产、农业技术推广和农业管理等工作的人才。",
+            courses: "植物学、植物生理学、土壤学、作物栽培学、作物育种学、植物保护学",
+            jobs: "农业技术员、农艺师、农业科研人员、农业推广员",
+            postgraduate: "作物学、植物保护、农业资源与环境",
+            civil: "农业局、农技推广中心、林业局"
+        },
+      "园艺": {
+            target: "培养掌握园艺学基本理论和技能，能从事果树、蔬菜、花卉的栽培、育种和园艺管理等工作的人才。",
+            courses: "园艺学、果树学、蔬菜学、花卉学、园艺育种学、园艺产品贮藏加工",
+            jobs: "园艺师、园林设计师、园艺技术员",
+            postgraduate: "园艺学、果树学、蔬菜学",
+            civil: "农业局、园林局、林业局"
+        },
+      "植物保护": {
+            target: "培养掌握植物保护学基本理论和技能，能从事植物病虫害诊断、防治和植物检疫等工作的人才。",
+            courses: "植物学、昆虫学、植物病理学、农药学、植物检疫、生物防治",
+            jobs: "植保技术员、农药推广员、植物检疫员",
+            postgraduate: "植物保护、农业昆虫与害虫防治",
+            civil: "农业局、植保站、检验检疫局"
+        },
+      "动物科学": {
+            target: "培养掌握动物科学基本理论和技能，能从事畜禽养殖、饲料生产和动物遗传育种等工作的人才。",
+            courses: "动物生理学、动物营养学、饲料学、动物遗传育种学、畜牧学",
+            jobs: "畜牧师、饲料技术员、养殖场技术员",
+            postgraduate: "畜牧学、动物营养与饲料科学",
+            civil: "农业局、畜牧局、检验检疫局"
+       },
+      "林学": {
+            target: "培养掌握林学基本理论和技能，能从事森林培育、森林经营、森林保护和林木遗传育种等工作的人才。",
+            courses: "树木学、森林生态学、森林培育学、森林经理学、森林保护学、林木遗传育种",
+            jobs: "林业技术员、森林保护员、林业研究员",
+            postgraduate: "林学、森林培育、森林保护",
+            civil: "林业局、环保局、自然资源局"
+        },
+      "护理学": {
+            target: "培养具备护理学基本理论和技能，能从事临床护理、预防保健、护理管理的高级人才。",
+            courses: "人体解剖学、生理学、病理学、护理学基础、内科护理学、外科护理学、妇儿科护理学",
+            jobs: "临床护士、护理管理、护理教育、社区护理",
+            postgraduate: "护理学、护理管理、社区护理。考研科目：政治、英语一、护理综合",
+            civil: "卫健委、医院行政、医保局"
+        },
+      "药学": {
+            target: "培养具备药学基本理论和实验技能，能从事药物研发、生产、检验、流通、使用和管理的高级人才。",
+            courses: "药物化学、药剂学、药理学、药物分析、生药学、药事管理学",
+            jobs: "药企研发、医院药剂师、药品注册、医药代表",
+            postgraduate: "药理学、药剂学、药物化学。考研科目：政治、英语一、药学综合",
+            civil: "药监局、卫健委、药品审评中心"
+        },
+      "口腔医学": {
+            target: "培养具备口腔医学基本理论和临床技能，能从事口腔疾病诊疗、预防和口腔保健工作的医学人才。",
+            courses: "口腔解剖生理学、口腔组织病理学、口腔内科学、口腔外科学、口腔修复学、口腔正畸学",
+            jobs: "口腔医生、口腔医院、私人诊所",
+            postgraduate: "口腔医学、口腔临床医学",
+            civil: "卫健委、医院口腔科"
+        },
+      "预防医学": {
+            target: "培养具备预防医学基本理论和技能，能从事疾病预防控制、公共卫生管理和健康教育工作的人才。",
+            courses: "流行病学、卫生统计学、环境卫生学、职业卫生学、营养与食品卫生学",
+            jobs: "疾控中心工作人员、卫生监督员、健康教育专员",
+            postgraduate: "公共卫生、流行病学、劳动卫生",
+            civil: "疾控中心、卫健委、卫生监督所"
+        },
+      "视觉传达设计": {
+            target: "培养具备视觉传达设计基本理论和技能，能从事平面设计、广告设计、品牌设计等工作的人才。",
+            courses: "设计素描、色彩构成、平面构成、字体设计、版式设计、包装设计、广告设计、品牌形象设计",
+            jobs: "平面设计师、UI设计师、广告设计师、品牌设计师",
+            postgraduate: "设计学、艺术设计",
+            civil: "宣传部、文旅局、融媒体中心"
+        },
+      "环境设计": {
+            target: "培养具备环境设计基本理论和技能，能从事室内设计、景观设计、公共艺术设计等工作的人才。",
+            courses: "设计素描、色彩构成、空间设计基础、室内设计、景观设计、材料与构造、照明设计",
+            jobs: "室内设计师、景观设计师、软装设计师",
+            postgraduate: "设计学、环境艺术设计",
+            civil: "住建局、规划局、文旅局"
+        },
+      "数字媒体艺术": {
+            target: "培养具备数字媒体艺术基本理论和技能，能从事数字影像、交互设计、游戏美术等工作的人才。",
+            courses: "数字媒体导论、影视后期、三维动画、交互设计、游戏设计、虚拟现实技术",
+            jobs: "UI/UX设计师、游戏美术师、影视后期师、交互设计师",
+            postgraduate: "设计学、数字媒体艺术",
+            civil: "宣传部、网信办、融媒体中心"
+}
+    };
+
+    // 考研考公数据
+    const compareData = [
+        { major: "计算机科学与技术", advice: "两者皆可：考研进大厂高薪，考公去大数据局/网信办", tag: "皆可", tagType: "jk" },
+        { major: "临床医学", advice: "必须考研：不考研难进三甲医院，考公岗位极少", tag: "考研", tagType: "ky" },
+        { major: "法学", advice: "强烈建议考公：公检法系统对口，岗位多壁垒高", tag: "考公", tagType: "gw" },
+        { major: "汉语言文学", advice: "考公占优：宣传部/政府办岗位多，考公万金油", tag: "考公", tagType: "gw" },
+        { major: "会计学", advice: "两者皆可：考公岗位极多，考研+CPA进投行", tag: "皆可", tagType: "jk" },
+        { major: "电气工程", advice: "进电网建议考研，考公岗位中等", tag: "考研", tagType: "ky" },
+        { major: "土木工程", advice: "行业下行，建议跨专业考研或考公", tag: "考公", tagType: "gw" },
+        { major: "金融学", advice: "名校考研进投行，普通院校建议考公", tag: "考研", tagType: "ky" },
+        { major: "人工智能", advice: "建议考研：技术更新快，高学历优势明显", tag: "考研", tagType: "ky" },
+        { major: "工商管理", advice: "考公优于考研(除非名校MBA)", tag: "考公", tagType: "gw" }
+    ];
+
+    let currentCategory = "工学";
+
+    // 渲染侧边栏（带logo）
+    function renderSidebar() {
+    const container = document.getElementById("categoryList");
+    if (!container) return;
+    container.innerHTML = categories.map(cat => `
+        <button class="category-btn ${cat.name === currentCategory ? 'active' : ''}" onclick="selectCategory('${cat.name}')">
+            <span class="category-emoji">${cat.emoji}</span>
+            <span>${cat.name}</span>
+        </button>
+    `).join("");
+}
+
+function selectCategory(category) {
+    currentCategory = category;
+    renderSidebar();
+    renderMajorGrid();
+    const detailCard = document.getElementById("detailCard");
+    if (detailCard) detailCard.style.display = "none";
+}
+
+function renderMajorGrid() {
+    const majors = majorsByCategory[currentCategory] || [];
+    const container = document.getElementById("majorGrid");
+    if (!container) return;
+    container.innerHTML = majors.map(major => `
+        <div class="major-card" onclick="showMajorDetail('${major}')">
+            <h4>${major}</h4>
+            <span class="badge">${currentCategory}</span>
+        </div>
+    `).join("");
+}
+
+function showMajorDetail(majorName) {
+    const data = majorsDetailData[majorName];
+    const detailCard = document.getElementById("detailCard");
+    if (!detailCard) return;
+    
+    if (data) {
+        detailCard.innerHTML = `
+            <h3>📖 ${majorName}</h3>
+            <div class="detail-section"><h4>🎯 培养目标</h4><p>${data.target}</p ></div>
+            <div class="detail-section"><h4>📚 核心课程</h4><p>${data.courses}</p ></div>
+            <div class="detail-section"><h4>💼 就业方向</h4><p>${data.jobs}</p ></div>
+            <div class="detail-section"><h4>🎓 考研方向</h4><p>${data.postgraduate}</p ></div>
+            <div class="detail-section"><h4>🏛️ 考公岗位</h4><p>${data.civil}</p ></div>
+        `;
+    } else {
+        detailCard.innerHTML = `
+            <h3>📖 ${majorName}</h3>
+            <div style="text-align: center; padding: 2rem;">
+                <p style="color: #64748b;">该专业详细信息正在整理中</p >
+                <p style="color: #64748b; margin-top: 0.5rem;">请点击右下角「咨询规划师」向AI提问</p >
+            </div>
+        `;
+    }
+    detailCard.style.display = "block";
+    detailCard.scrollIntoView({ behavior: "smooth" });
+}
+
+function renderCompareTable() {
+    const container = document.getElementById("compareTable");
+    if (!container) return;
+    container.innerHTML = compareData.map(item => `
+        <div class="compare-row">
+            <div class="compare-major">📌 ${item.major}</div>
+            <div class="compare-advice">${item.advice}</div>
+            <div><span class="compare-tag">${item.tag}</span></div>
+        </div>
+    `).join("");
+}
+
+// ==================== 工具台功能（三个工具都可使用） ====================
+
+function showSubjectCalculator() {
+    // 收集所有专业（从 majorsByCategory 中获取全部）
+    const allMajors = [];
+    for (const category in majorsByCategory) {
+        majorsByCategory[category].forEach(major => {
+            allMajors.push(major);
+        });
+    }
+    
+    const modalHtml = `
+        <div id="calculatorModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 2000; display: flex; justify-content: center; align-items: center;">
+            <div style="background: white; border-radius: 1.5rem; max-width: 700px; width: 90%; max-height: 85vh; padding: 1.5rem; box-shadow: 0 20px 35px rgba(0,0,0,0.2); display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-shrink: 0;">
+                    <h3 style="color: #0f172a;">📐 选科覆盖率计算器</h3>
+                    <button onclick="closeModal()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer;">&times;</button>
+                </div>
+                <p style="color: #64748b; margin-bottom: 1rem; flex-shrink: 0;">选择你感兴趣的专业（可多选），系统会推荐最优选科组合：</p >
+                
+                <div style="margin-bottom: 1rem; flex-shrink: 0;">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                        <button onclick="selectAllMajors()" style="background: #3b82f6; color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 0.5rem; cursor: pointer;">全选</button>
+                        <button onclick="deselectAllMajors()" style="background: #64748b; color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 0.5rem; cursor: pointer;">清空</button>
+                        <span style="font-size: 0.8rem; color: #64748b; margin-left: auto;">共 ${allMajors.length} 个专业</span>
+                    </div>
+                </div>
+                
+                <div id="subjectMajorList" style="display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 400px; overflow-y: auto; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #f8fafc;">
+                    ${allMajors.map(major => `
+                        <label style="display: flex; align-items: center; gap: 0.4rem; background: white; padding: 0.3rem 0.7rem; border-radius: 2rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <input type="checkbox" value="${major.replace(/'/g, "\\'")}"> ${major}
+                        </label>
+                    `).join('')}
+                </div>
+                
+                <button onclick="calculateSubjectCoverage()" style="margin-top: 1rem; width: 100%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: none; padding: 0.75rem; border-radius: 2rem; font-weight: 600; cursor: pointer; flex-shrink: 0;">
+                    计算最优选科组合
+                </button>
+                
+                <div id="coverageResult" style="background: #f0f7ff; border-radius: 0.75rem; padding: 1rem; margin-top: 1rem; display: none; flex-shrink: 0;"></div>
+                
+                <div style="margin-top: 1rem; text-align: center; font-size: 0.7rem; color: #64748b; flex-shrink: 0;">
+                    💡 数据基于教育部《普通高校本科专业选考科目要求》指引
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+}
+
+// 全选/清空辅助函数
+function selectAllMajors() {
+    document.querySelectorAll('#subjectMajorList input[type="checkbox"]').forEach(cb => cb.checked = true);
+}
+
+function deselectAllMajors() {
+    document.querySelectorAll('#subjectMajorList input[type="checkbox"]').forEach(cb => cb.checked = false);
+}
+
+function calculateSubjectCoverage() {
+    const selected = Array.from(document.querySelectorAll('#subjectMajorList input:checked')).map(cb => cb.value);
+    if (selected.length === 0) {
+        alert('请至少选择一个意向专业');
+        return;
+    }
+    
+    // 完整的选科组合及覆盖的专业（覆盖95%以上考生会选择的专业）
+    const subjectCombos = [
+        { 
+            name: "物理+化学+生物", 
+            tag: "理工医学类",
+            coverage: [
+                "计算机科学与技术", "软件工程", "人工智能", "数据科学与大数据技术", "电子信息工程", "通信工程", 
+                "电气工程及其自动化", "自动化", "机器人工程", "机械设计制造及其自动化", "车辆工程", "土木工程", 
+                "建筑学", "城乡规划", "临床医学", "口腔医学", "药学", "护理学", "预防医学", "医学检验技术",
+                "生物科学", "生物工程", "环境工程", "材料科学与工程", "化学工程与工艺", "食品科学与工程",
+                "数学与应用数学", "物理学", "应用物理学", "统计学", "心理学", "地理科学"
+            ]
+        },
+        { 
+            name: "物理+化学+地理", 
+            tag: "理工地质类",
+            coverage: [
+                "计算机科学与技术", "软件工程", "人工智能", "电子信息工程", "通信工程", "电气工程及其自动化", 
+                "自动化", "机械设计制造及其自动化", "土木工程", "建筑学", "城乡规划", "地理科学", "大气科学", 
+                "地质工程", "测绘工程", "环境科学", "资源勘查工程", "数学与应用数学", "物理学", "统计学"
+            ]
+        },
+        { 
+            name: "物理+化学+政治", 
+            tag: "理工政法类",
+            coverage: [
+                "计算机科学与技术", "软件工程", "人工智能", "电子信息工程", "电气工程及其自动化", "机械工程",
+                "法学", "知识产权", "政治学与行政学", "国际政治", "公安学类", "侦查学", "治安学",
+                "经济学", "金融学", "金融工程", "经济统计学", "管理科学", "信息管理与信息系统"
+            ]
+        },
+        { 
+            name: "物理+生物+地理", 
+            tag: "生物环境类",
+            coverage: [
+                "计算机科学与技术", "软件工程", "电子信息工程", "临床医学", "药学", "护理学", "口腔医学",
+                "心理学", "地理科学", "环境科学", "生物科学", "生物技术", "生物工程", "园林", "农学", 
+                "园艺", "植物保护", "动物科学", "林学", "食品科学与工程"
+            ]
+        },
+        { 
+            name: "历史+政治+地理", 
+            tag: "文史政法类",
+            coverage: [
+                "法学", "知识产权", "政治学与行政学", "社会学", "社会工作", "民族学", "思想政治教育",
+                "汉语言文学", "汉语言", "英语", "翻译", "新闻学", "广播电视学", "广告学", "传播学", "网络与新媒体",
+                "历史学", "考古学", "世界史", "文物与博物馆学", "哲学", "逻辑学", "伦理学",
+                "经济学", "金融学", "国际经济与贸易", "财政学", "税收学", "工商管理", "会计学", "财务管理",
+                "人力资源管理", "行政管理", "公共事业管理", "旅游管理", "酒店管理", "会展经济与管理",
+                "教育学", "学前教育", "小学教育", "特殊教育", "体育教育"
+            ]
+        },
+        { 
+            name: "历史+政治+生物", 
+            tag: "文史医学类",
+            coverage: [
+                "法学", "政治学与行政学", "社会学", "思想政治教育", "汉语言文学", "新闻学", "广告学",
+                "心理学", "护理学", "药学", "中医学", "针灸推拿学", "中西医临床医学", "康复治疗学",
+                "经济学", "工商管理", "会计学", "财务管理", "人力资源管理", "行政管理",
+                "教育学", "学前教育", "小学教育", "特殊教育"
+            ]
+        },
+        { 
+            name: "历史+地理+生物", 
+            tag: "文史地理类",
+            coverage: [
+                "汉语言文学", "英语", "新闻学", "广告学", "历史学", "考古学", "文物与博物馆学",
+                "地理科学", "人文地理与城乡规划", "旅游管理", "酒店管理", "文化产业管理",
+                "心理学", "护理学", "社会学", "人类学", "民族学"
+            ]
+        }
+    ];
+    
+    // 计算每个选科组合的覆盖率
+    const results = subjectCombos.map(combo => {
+        const matched = selected.filter(major => combo.coverage.includes(major));
+        return {
+            name: combo.name,
+            tag: combo.tag,
+            matched: matched.length,
+            total: selected.length,
+            rate: (matched.length / selected.length) * 100,
+            majors: matched
+        };
+    }).sort((a, b) => b.rate - a.rate);
+    
+    const best = results[0];
+    const resultDiv = document.getElementById('coverageResult');
+    
+    // 生成智能建议
+    let suggestion = "";
+    let suggestionColor = "";
+    if (best.rate >= 80) {
+        suggestion = "这个选科组合非常好！能覆盖你绝大多数意向专业。";
+        suggestionColor = "#10b981";
+    } else if (best.rate >= 50) {
+        suggestion = "这个选科组合不错，能覆盖大部分意向专业。部分专业可能需要调整选科。";
+        suggestionColor = "#d97706";
+    } else {
+        suggestion = "你的意向专业分布在不同学科门类，建议调整选科策略。点击右下角「咨询规划师」获取个性化建议。";
+        suggestionColor = "#b45309";
+    }
+    
+    // 找出未被覆盖的专业（供用户参考）
+    const uncovered = selected.filter(major => !best.majors.includes(major));
+    
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <h4 style="color: #0f172a; margin-bottom: 0.75rem;">📊 计算结果</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">你选择了 <strong style="color: #3b82f6;">${selected.length}</strong> 个意向专业</p >
+        
+        <div style="background: linear-gradient(135deg, #eff6ff, #f0f7ff); border-radius: 0.75rem; padding: 1rem; margin: 0.75rem 0;">
+            <p style="font-weight: 700; color: #1e40af;">🏆 推荐选科组合：${best.name}</p >
+            <p style="font-size: 0.85rem; color: #64748b; margin: 0.25rem 0;">(${best.tag})</p >
+            <p style="margin-top: 0.5rem;">覆盖率：<span style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">${best.rate.toFixed(0)}%</span> (${best.matched}/${best.total})</p >
+            <div style="background: white; border-radius: 0.5rem; padding: 0.5rem; margin-top: 0.5rem;">
+                <p style="font-size: 0.75rem; color: #64748b;">✅ 可报专业示例：</p >
+                <p style="font-size: 0.8rem;">${best.majors.slice(0, 6).join('、')}${best.majors.length > 6 ? '...' : ''}</p >
+            </div>
+        </div>
+        
+        ${uncovered.length > 0 ? `
+        <div style="background: #fef3c7; border-radius: 0.5rem; padding: 0.5rem; margin: 0.5rem 0;">
+            <p style="font-size: 0.75rem; color: #b45309;">⚠️ 以下专业不在该选科组合覆盖范围内：</p >
+            <p style="font-size: 0.75rem;">${uncovered.slice(0, 5).join('、')}${uncovered.length > 5 ? '...' : ''}</p >
+            <p style="font-size: 0.7rem; margin-top: 0.25rem;">💡 点击右下角「咨询规划师」可获取更详细的选科建议</p >
+        </div>
+        ` : ''}
+        
+        <div style="margin-top: 0.5rem;">
+            <p style="font-size: 0.75rem; color: #64748b;">其他可选组合：</p >
+            ${results.slice(1, 3).map(r => `
+                <p style="font-size: 0.7rem; margin: 0.2rem 0;">📌 ${r.name}(${r.tag}）：覆盖率 ${r.rate.toFixed(0)}% (${r.matched}/${r.total})</p >
+            `).join('')}
+        </div>
+        
+        <div style="margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid #e2e8f0;">
+            <p style="font-size: 0.75rem; color: ${suggestionColor};"><strong>💡 建议：</strong>${suggestion}</p >
+        </div>
+    `;
+}
+function showInterestTest() {
+    // 12道霍兰德职业兴趣测试题
+    const questions = [
+        { text: "我喜欢动手修理电器、组装模型或机械装置", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢观察、分析自然现象或科学实验", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢帮助别人解决困难或提供建议", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢创作或欣赏艺术作品（绘画、音乐、写作等）", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢组织和领导团队完成任务", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢按流程、规章处理数据和文件", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢学习新知识、探索未知领域", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢与人沟通、社交和团队合作", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢自由发挥、不受约束的创意工作", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢谈判、说服他人或影响决策", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢整理、分类和归档信息", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] },
+        { text: "我喜欢研究技术原理、解决技术难题", options: ["非常符合", "比较符合", "一般", "不太符合", "完全不符"] }
+    ];
+    
+    let currentQ = 0;
+    let scores = { R: 0, I: 0, S: 0, A: 0, E: 0, C: 0 };  // 霍兰德六型
+    // 每道题对应的维度：R实用型, I研究型, S社会型, A艺术型, E企业型, C常规型
+    const dimensions = [ "R", "I", "S", "A", "E", "C", "I", "S", "A", "E", "C", "I" ];
+    
+    function getScoreValue(answer) {
+        switch(answer) {
+            case "非常符合": return 5;
+            case "比较符合": return 4;
+            case "一般": return 3;
+            case "不太符合": return 2;
+            case "完全不符": return 1;
+            default: return 3;
+        }
+    }
+    
+    function renderQuestion() {
+        const container = document.getElementById('testQuestionContainer');
+        if (!container) return;
+        const q = questions[currentQ];
+        container.innerHTML = `
+            <p style="font-size: 1rem; font-weight: 500; margin-bottom: 1.5rem;">${currentQ + 1}. ${q.text}</p >
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;">
+                ${q.options.map(opt => `
+                    <button onclick="answerTest('${opt}')" style="background: #f1f5f9; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; cursor: pointer; transition: all 0.2s; font-size: 0.9rem;">${opt}</button>
+                `).join('')}
+            </div>
+        `;
+        const progress = document.getElementById('testProgress');
+        if (progress) progress.innerText = `第 ${currentQ + 1} / ${questions.length} 题 · 霍兰德职业兴趣测评`;
+    }
+    
+    window.answerTest = function(answer) {
+        const dim = dimensions[currentQ];
+        scores[dim] += getScoreValue(answer);
+        currentQ++;
+        
+        if (currentQ < questions.length) {
+            renderQuestion();
+        } else {
+            // 找出得分最高的三个维度
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const top3 = sorted.slice(0, 3).map(s => s[0]);
+            const top1 = sorted[0][0];
+            
+            // 霍兰德代码解释和专业推荐
+            const typeMap = {
+                "R": { name: "实用型 (Realistic)", desc: "动手能力强，喜欢操作机械、工具或户外活动", 
+                      majors: ["机械工程", "电气工程", "土木工程", "车辆工程", "自动化", "计算机硬件", "建筑学"] },
+                "I": { name: "研究型 (Investigative)", desc: "喜欢思考、探索、分析和解决抽象问题", 
+                      majors: ["计算机科学与技术", "人工智能", "数学", "物理学", "化学", "生物科学", "数据科学", "心理学"] },
+                "S": { name: "社会型 (Social)", desc: "喜欢帮助他人、教学、咨询和团队合作", 
+                      majors: ["教育学", "心理学", "护理学", "临床医学", "法学", "社会学", "人力资源", "社会工作"] },
+                "A": { name: "艺术型 (Artistic)", desc: "富有创造力，喜欢艺术、写作、设计和表达", 
+                      majors: ["汉语言文学", "新闻学", "广告学", "视觉传达设计", "环境设计", "数字媒体艺术", "音乐学"] },
+                "E": { name: "企业型 (Enterprising)", desc: "喜欢领导、说服、管理和影响他人", 
+                      majors: ["工商管理", "市场营销", "金融学", "经济学", "国际经济与贸易", "行政管理", "法学"] },
+                "C": { name: "常规型 (Conventional)", desc: "喜欢有条理的工作，注重细节和数据处理", 
+                      majors: ["会计学", "财务管理", "审计学", "统计学", "信息管理", "图书馆学", "档案学"] }
+            };
+            
+            const resultText = `${typeMap[top1].name}\n${typeMap[top1].desc}`;
+            const majorRec = typeMap[top1].majors.slice(0, 6).join("、");
+            const codeText = `${top1}${top3[1][0]}${top3[2][0]}`;
+            
+            const container = document.getElementById('testQuestionContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 0.5rem;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+                        <h4 style="color: #0f172a; margin-bottom: 0.5rem;">你的霍兰德代码：${codeText}</h4>
+                        <div style="background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border-radius: 1rem; padding: 1rem; margin: 1rem 0;">
+                            <p style="font-weight: 600; margin-bottom: 0.3rem;">${resultText.split('\n')[0]}</p >
+                            <p style="font-size: 0.85rem;">${resultText.split('\n')[1]}</p >
+                        </div>
+                        <p style="font-weight: 500; margin-top: 0.5rem;">🎓 推荐专业方向：</p >
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0.5rem 0;">
+                            ${typeMap[top1].majors.slice(0, 6).map(m => `<span style="background: #dbeafe; color: #1e40af; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem;">${m}</span>`).join('')}
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 1rem;">📊 你的兴趣分布：${sorted.map(s => `${typeMap[s[0]].name.split(' ')[0]} ${s[1]}分`).join(' · ')}</p >
+                        <p style="font-size: 0.75rem; color: #64748b; margin-top: 1rem;">💡 想了解更多专业匹配？点击右下角「咨询规划师」向AI提问</p >
+                        <button onclick="closeModal()" style="margin-top: 1rem; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 2rem; cursor: pointer;">关闭</button>
+                    </div>
+                `;
+            }
+            const progress = document.getElementById('testProgress');
+            if (progress) progress.style.display = 'none';
+        }
+    };
+    
+    // 创建模态框
+    const modalHtml = `
+        <div id="testModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; display: flex; justify-content: center; align-items: center;">
+            <div style="background: white; border-radius: 1.5rem; max-width: 550px; width: 90%; padding: 1.5rem; box-shadow: 0 20px 35px rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: #0f172a;">🧠 霍兰德职业兴趣测评</h3>
+                    <button onclick="closeModal()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer;">&times;</button>
+                </div>
+                <div id="testQuestionContainer"></div>
+                <div id="testProgress" style="margin-top: 1rem; text-align: center; font-size: 0.8rem; color: #64748b;">第 1 / 12 题 · 霍兰德职业兴趣测评</div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    renderQuestion();
+}
+
+function showMajorMatch() {
+    // 10道综合匹配测试题
+    const questions = [
+        { text: "你喜欢动手操作、使用工具还是更喜欢动脑思考？", options: ["喜欢动手操作", "喜欢动脑思考", "两者都喜欢"] },
+        { text: "你希望未来的工作环境是？", options: ["室内办公", "室外/现场", "灵活自由", "都可以"] },
+        { text: "你更喜欢独立工作还是团队合作？", options: ["独立工作", "团队合作", "两者都行"] },
+        { text: "你希望工作的稳定性如何？", options: ["非常稳定，铁饭碗", "中等稳定", "可以接受挑战和变化", "追求高回报高风险"] },
+        { text: "你更喜欢与人打交道还是与数据/机器打交道？", options: ["与人打交道", "与数据/机器打交道", "两者结合"] },
+        { text: "你对薪资的期望是？", options: ["稳定中等即可", "越高越好，愿意拼搏", "看个人兴趣优先", "平衡即可"] },
+        { text: "你觉得自己更擅长？", options: ["理科/逻辑分析", "文科/文字表达", "艺术/创意设计", "管理/组织协调"] },
+        { text: "你希望未来的职业发展方向是？", options: ["技术专家路线", "管理领导路线", "自由职业/创作", "稳定体制内"] },
+        { text: "你更看重工作的哪个方面？", options: ["薪资待遇", "工作兴趣", "发展空间", "工作生活平衡"] },
+        { text: "你觉得自己最有优势的能力是？", options: ["逻辑推理能力", "沟通表达能力", "动手实践能力", "创意创新能力"] }
+    ];
+    
+    let currentQ = 0;
+    let answers = [];
+    let scores = { tech: 0, management: 0, creative: 0, social: 0, stable: 0 };
+    
+    function analyzeScores() {
+        // 根据回答分析最适合的方向
+        let top = "tech";
+        let techCount = 0, mgtCount = 0, creCount = 0, socCount = 0, staCount = 0;
+        
+        answers.forEach(ans => {
+            if (ans.includes("动手") || ans.includes("数据") || ans.includes("机器") || ans.includes("技术")) techCount++;
+            if (ans.includes("团队") || ans.includes("领导") || ans.includes("管理")) mgtCount++;
+            if (ans.includes("创意") || ans.includes("艺术") || ans.includes("创作")) creCount++;
+            if (ans.includes("与人") || ans.includes("沟通") || ans.includes("表达")) socCount++;
+            if (ans.includes("稳定") || ans.includes("体制") || ans.includes("平衡")) staCount++;
+        });
+        
+        const countMap = { tech: techCount, management: mgtCount, creative: creCount, social: socCount, stable: staCount };
+        top = Object.keys(countMap).reduce((a, b) => countMap[a] > countMap[b] ? a : b);
+        
+        const recommendMap = {
+            tech: { name: "🔧 技术研发型", majors: ["计算机科学与技术", "软件工程", "人工智能", "电子信息工程", "机械工程", "电气工程", "数据科学"] },
+            management: { name: "📊 管理领导型", majors: ["工商管理", "市场营销", "人力资源管理", "行政管理", "金融学", "经济学"] },
+            creative: { name: "🎨 创意艺术型", majors: ["视觉传达设计", "环境设计", "数字媒体艺术", "广告学", "新闻学", "汉语言文学"] },
+            social: { name: "🤝 社会服务型", majors: ["教育学", "心理学", "临床医学", "护理学", "法学", "社会学", "社会工作"] },
+            stable: { name: "🏛️ 稳定务实型", majors: ["会计学", "财务管理", "审计学", "行政管理", "档案学", "统计学", "公共事业管理"] }
+        };
+        
+        return { top, recommend: recommendMap[top] };
+    }
+    
+    function renderQuestion() {
+        const container = document.getElementById('matchQuestionContainer');
+        if (!container) return;
+        const q = questions[currentQ];
+        container.innerHTML = `
+            <p style="font-size: 1rem; font-weight: 500; margin-bottom: 1.5rem;">${currentQ + 1}. ${q.text}</p >
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;">
+                ${q.options.map(opt => `
+                    <button onclick="answerMatch('${opt}')" style="background: #f1f5f9; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; cursor: pointer; transition: all 0.2s;">${opt}</button>
+                `).join('')}
+            </div>
+        `;
+        const progress = document.getElementById('matchProgress');
+        if (progress) progress.innerText = `第 ${currentQ + 1} / ${questions.length} 题 · 专业倾向测评`;
+    }
+    
+    window.answerMatch = function(answer) {
+        answers.push(answer);
+        currentQ++;
+        
+        if (currentQ < questions.length) {
+            renderQuestion();
+        } else {
+            const result = analyzeScores();
+            const container = document.getElementById('matchQuestionContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 0.5rem;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎓</div>
+                        <h4 style="color: #0f172a; margin-bottom: 0.5rem;">${result.recommend.name}</h4>
+                        <p style="color: #475569; margin-bottom: 1rem;">根据你的回答，以下专业可能最适合你：</p >
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 1rem 0;">
+                            ${result.recommend.majors.map(m => `<span style="background: linear-gradient(135deg, #dbeafe, #ede9fe); color: #1e40af; padding: 0.4rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 500;">${m}</span>`).join('')}
+                        </div>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 1rem;">💡 想深入了解这些专业？点击右下角「咨询规划师」向AI提问</p >
+                        <button onclick="closeModal()" style="margin-top: 1rem; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 2rem; cursor: pointer;">关闭</button>
+                    </div>
+                `;
+            }
+            const progress = document.getElementById('matchProgress');
+            if (progress) progress.style.display = 'none';
+        }
+    };
+    
+    const modalHtml = `
+        <div id="matchModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; display: flex; justify-content: center; align-items: center;">
+            <div style="background: white; border-radius: 1.5rem; max-width: 550px; width: 90%; padding: 1.5rem; box-shadow: 0 20px 35px rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: #0f172a;">🎯 专业倾向测评</h3>
+                    <button onclick="closeModal()" style="background: none; border: none; font-size: 1.8rem; cursor: pointer;">&times;</button>
+                </div>
+                <div id="matchQuestionContainer"></div>
+                <div id="matchProgress" style="margin-top: 1rem; text-align: center; font-size: 0.8rem; color: #64748b;">第 1 / 10 题 · 专业倾向测评</div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    renderQuestion();
+}
+function closeModal() {
+    const modals = document.querySelectorAll('[id$="Modal"]');
+    modals.forEach(modal => modal.remove());
+}
+
+function renderTools() {
+    const container = document.getElementById("toolsGrid");
+    if (!container) return;
+    container.innerHTML = `
+        <div class="tool-card" onclick="showSubjectCalculator()">
+            <div class="tool-icon">📐</div>
+            <h4>选科覆盖率计算器</h4>
+            <p>输入选科组合，计算可报考专业覆盖率</p >
+        </div>
+        <div class="tool-card" onclick="showInterestTest()">
+            <div class="tool-icon">🧠</div>
+            <h4>兴趣类型速评</h4>
+            <p>快速测评霍兰德兴趣类型，精准匹配专业</p >
+        </div>
+        <div class="tool-card" onclick="showMajorMatch()">
+            <div class="tool-icon">🎯</div>
+            <h4>专业匹配小测</h4>
+            <p>AI分析性格特质，推荐最适合的专业</p >
+        </div>
+    `;
+}
+
+// 模块切换
+function switchModule(moduleName) {
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+    document.getElementById(`${moduleName}Module`).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`[data-module="${moduleName}"]`).classList.add('active');
+}
+
+// 初始化
+function init() {
+    renderSidebar();
+    renderMajorGrid();
+    renderCompareTable();
+    renderTools();
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchModule(btn.dataset.module));
+    });
+}
+
+init();
+
+// 暴露全局函数
+window.selectCategory = selectCategory;
+window.showMajorDetail = showMajorDetail;
+window.closeModal = closeModal;
+window.showSubjectCalculator = showSubjectCalculator;
+window.calculateSubjectCoverage = calculateSubjectCoverage;
+window.showInterestTest = showInterestTest;
+window.showMajorMatch = showMajorMatch;
+window.answerTest = null;
+window.answerMatch = null;
+window.selectAllMajors = selectAllMajors;
+window.deselectAllMajors = deselectAllMajors;
+</script>
+
+<!-- 扣子 Chat SDK - AI智能体悬浮窗 -->
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+<script>
+    let webChatClient = null;
+    
+    // 初始化智能体（隐藏悬浮球）
+    webChatClient = new CozeWebSDK.WebChatClient({
+        config: {
+            bot_id: '7634186818032402432',
+        },
+        componentProps: {
+            title: '指南针·专业规划助手',
+        },
+        auth: {
+            type: 'token',
+            token: 'pat_fHcopLupKcbS7MDOF11FoLdCKWGK4ndN1I8qxeTUuxS7wYYZYpZF6r7vj2ehGWjI',
+            onRefreshToken: function () {
+                return 'pat_fHcopLupKcbS7MDOF11FoLdCKWGK4ndN1I8qxeTUuxS7wYYZYpZF6r7vj2ehGWjI';
+            }
+        },
+        ui: {
+            asstBtn: {
+                isNeed: false,   // 隐藏默认悬浮球
+            }
+        }
+    });
+    
+    // 绑定自定义按钮
+    document.getElementById('aiConsultBtn').addEventListener('click', function() {
+        if (webChatClient) {
+            webChatClient.open();
+        } else {
+            alert('AI规划师正在加载中,请稍后再试');
+        }
+    });
+    </script>
+    <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.20/libs/cn/index.js"></script>
+<script>
+    // 初始化 AI 智能体客户端
+    let cozeClient = null;
+    
+    // 等待 SDK 加载完成后初始化
+    setTimeout(function() {
+        if (typeof CozeWebSDK !== 'undefined' && CozeWebSDK.WebChatClient) {
+            cozeClient = new CozeWebSDK.WebChatClient({
+                config: {
+                    bot_id: '7634186818032402432',
+                },
+                componentProps: {
+                    title: '指南针·专业规划助手',
+                    description: '我是你的专业规划助手，可以帮你解答选科、专业选择、考研考公等问题。'
+                },
+                auth: {
+                    type: 'token',
+                    token: 'pat_fHcopLupKcbS7MDOF11FoLdCKWGK4ndN1I8qxeTUuxS7wYYZYpZF6r7vj2ehGWjI',
+                    onRefreshToken: function() {
+                        return 'pat_fHcopLupKcbS7MDOF11FoLdCKWGK4ndN1I8qxeTUuxS7wYYZYpZF6r7vj2ehGWjI';
+                    }
+                },
+                ui: {
+                    asstBtn: {
+                        isNeed: false    // 隐藏自动悬浮球
+                    }
+                }
+            });
+            console.log('AI 智能体初始化成功');
+        } else {
+            console.error('CozeWebSDK 加载失败');
+        }
+    }, 500);
+    
+    // 绑定「咨询规划师」按钮
+    document.addEventListener('DOMContentLoaded', function() {
+        const btn = document.getElementById('aiConsultBtn');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                if (cozeClient) {
+                    cozeClient.open();
+                } else {
+                    alert('AI规划师正在加载中，请稍后再试。');
+                }
+            });
+        } else {
+            console.error('找不到按钮 #aiConsultBtn');
+        }
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
